@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/pitch_booking}
+    url: "${DATABASE_URL:jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:pitch_booking}}"
     username: ${DATABASE_USER:pitch}
     password: ${DATABASE_PASSWORD:pitch}
   jpa:

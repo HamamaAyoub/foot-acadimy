@@ -20,6 +20,12 @@ Stop the stack while retaining database data with:
 
 `.env.dev` is local-only and ignored by Git. Do not use development credentials or secrets in a public deployment. Docker Compose reads the file for variable substitution; secrets are passed only to the services that need them.
 
+## Free online test deployment
+
+The `render.yaml` Blueprint creates the API, static Angular site, and PostgreSQL database in Render's Frankfurt region. Connect the private GitHub repository to Render, choose this Blueprint, and enter a test admin password when prompted. Render generates the JWT secret and database credentials. The frontend receives the backend hostname at build time, and the backend allows requests from the frontend's Render URL.
+
+Render's free web service sleeps after 15 minutes without traffic, so the first API request after idle may take about a minute. Its free PostgreSQL database is limited to 1 GB, has no backups, and expires after 30 days. Use this deployment only with test data; export any data you want to keep before expiry.
+
 ## Run without Docker
 
 Run PostgreSQL with the local credentials shown in `docker-compose.yml`, then start `mvn spring-boot:run` from `backend` and `npm install && npm start` from `frontend`. Set `ADMIN_PASSWORD` in the backend environment to provision the initial admin.
