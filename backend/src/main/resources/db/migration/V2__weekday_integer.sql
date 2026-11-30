@@ -1,0 +1,1 @@
+ALTER TABLE opening_periods ALTER COLUMN weekday TYPE INTEGER USING weekday::INTEGER;

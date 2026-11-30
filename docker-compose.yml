@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pitch_booking}
+      POSTGRES_USER: ${POSTGRES_USER:-pitch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pitch}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pitch-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pitch} -d ${POSTGRES_DB:-pitch_booking}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-jdbc:postgresql://postgres:5432/pitch_booking}
+      DATABASE_USER: ${DATABASE_USER:-pitch}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-pitch}
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-this-key-123456789}
+      CLUB_TIMEZONE: ${CLUB_TIMEZONE:-Europe/Berlin}
+      CANCELLATION_HOURS: ${CANCELLATION_HOURS:-12}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@club.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: ${FRONTEND_API_URL:-http://localhost:8080/api}
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+volumes:
+  pitch-data:
