@@ -49,3 +49,22 @@ The migration enables PostgreSQL `btree_gist` and adds an exclusion constraint o
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:4200` | Comma-separated browser origins allowed by the API |
 
 API routes: `POST /api/auth/register`, `POST /api/auth/login`; `GET /api/pitches`, `GET /api/pitches/{id}/availability?date=YYYY-MM-DD`; `POST /api/reservations`, `GET /api/reservations`, `DELETE /api/reservations/{id}`; admin-only routes under `/api/admin/` for pitches, opening periods, rules, and schedules.
+
+## Connect an MCP agent
+
+The backend exposes a Streamable HTTP MCP server at `http://localhost:8080/mcp` (or `https://<your-api-host>/mcp` when deployed). The MCP endpoint requires an app JWT: sign in with `POST /api/auth/login`, then configure your MCP client to send `Authorization: Bearer <token>` with requests. For example, an MCP client configuration that supports HTTP headers can use:
+
+```json
+{
+  "mcpServers": {
+    "foot-academy": {
+      "url": "http://localhost:8080/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APP_JWT"
+      }
+    }
+  }
+}
+```
+
+The server currently exposes two read-only tools: `list_pitches` and `get_pitch_availability` (arguments: `pitchId`, `date` as `YYYY-MM-DD`). Availability results include opening periods, confirmed reservations, the club timezone, and booking duration rules. If the app JWT is revoked or becomes invalid, sign in again and update the MCP client configuration. Do not put a real token in a committed config file.
