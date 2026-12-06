@@ -9,9 +9,8 @@ services:
   - type: web
     name: chniti-foot-test-api
     runtime: docker
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     plan: free
     region: frankfurt
     healthCheckPath: /api/pitches
