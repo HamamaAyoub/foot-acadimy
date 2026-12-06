@@ -8,7 +8,7 @@ spring:
         protocol: STREAMABLE
         instructions: "Read-only football pitch discovery and availability tools. Dates use the club timezone."
   datasource:
-    url: "${DATABASE_URL:jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:pitch_booking}}"
+    url: "jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:pitch_booking}"
     username: ${DATABASE_USER:pitch}
     password: ${DATABASE_PASSWORD:pitch}
   jpa:

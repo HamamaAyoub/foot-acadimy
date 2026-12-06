@@ -36,8 +36,8 @@ Set these environment variables for the backend:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | `jdbc:postgresql://localhost:5432/pitch_booking` | JDBC connection URL |
-| `DATABASE_USER` / `DATABASE_PASSWORD` | `pitch` / `pitch` | Local database credentials |
+| `DATABASE_HOST` / `DATABASE_PORT` / `DATABASE_NAME` | `localhost` / `5432` / `pitch_booking` | PostgreSQL server address and database |
+| `DATABASE_USER` / `DATABASE_PASSWORD` | `pitch` / `pitch` | Database credentials |
 | `JWT_SECRET` | Local development key | Replace with a long random secret in deployment |
 | `CLUB_TIMEZONE` | `Europe/Berlin` | Zone used for club dates and opening hours |
 | `CANCELLATION_HOURS` | `12` | Minimum notice before a customer can cancel |
